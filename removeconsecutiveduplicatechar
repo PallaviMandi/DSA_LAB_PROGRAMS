@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100], stack[100];
+    int top = -1, i;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        if(top == -1 || stack[top] != str[i])
+        {
+            stack[++top] = str[i];
+        }
+    }
+
+    printf("Result: ");
+    for(i = 0; i <= top; i++)
+    {
+        printf("%c", stack[i]);
+    }
+
+    return 0;
+}
